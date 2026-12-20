@@ -62,8 +62,10 @@
   const frDate = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : d || "");
   // Plus récent en premier (date AAAA-MM-JJ) ; sans date = en bas
   const sortedActus = () => (DATA_ACCUEIL.actus || []).slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  // image : un chemin (texte) ou plusieurs (tableau) ; les entrées vides sont ignorées
+  const newsImgs = (v) => (Array.isArray(v) ? v : [v]).filter(Boolean);
   function vAccueil() {
-    return `<h1>Actualités</h1><div class="grid news">${sortedActus().map((a) => card(`<h3>${esc(a.titre)}</h3>${a.date ? `<p class="muted">${esc(frDate(a.date))}</p>` : ""}${a.image ? `<img class="news-img" src="${esc(a.image)}" alt="${esc(a.titre)}" loading="lazy" data-ph data-name="${esc(a.image)}">` : ""}${a.texte ? `<p>${esc(a.texte)}</p>` : ""}${link(a.lien, "Lire la suite")}`)).join("")}</div>`;
+    return `<h1>Actualités</h1><div class="grid news">${sortedActus().map((a) => card(`<h3>${esc(a.titre)}</h3>${a.date ? `<p class="muted">${esc(frDate(a.date))}</p>` : ""}${newsImgs(a.image).map((src) => `<img class="news-img" src="${esc(src)}" alt="${esc(a.titre)}" loading="lazy" data-ph data-name="${esc(src)}">`).join("")}${a.texte ? `<p>${esc(a.texte)}</p>` : ""}${link(a.lien, "Lire la suite")}`)).join("")}</div>`;
   }
 
   /* ---- Personnages : filtres Voies/Types, bulles cliquables, carte détaillée ---- */
